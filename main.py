@@ -90,6 +90,62 @@ def janken_play():
                            hand=hand,
                            cpu=cpu)
 
+# 4. 占いアプリの入力フォーム
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+# 5. 占いデータ送信先と占い結果表示画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name")
+    birthday = request.form.get("birthday")
+
+    result = 1
+    result_message = "入力不備で占えませんでした"
+
+    # 入力内容を確認
+    if name and birthday:
+        try:
+            # 今日の日付を取得
+            from datetime import date
+
+            today = date.today()
+            birth = date.fromisoformat(birthday)
+
+            # 日付を整数に変換
+            today_int = int(today.strftime("%Y%m%d"))
+            birth_int = int(birth.strftime("%Y%m%d"))
+
+            # 占い結果を計算
+            diff = abs(today_int - birth_int)
+            fortune = diff * len(name)
+
+            results = [5, 1, 3, 2, 4]
+            result = results[fortune % 5]
+
+            messages = {
+                5: "今日は最高の日！",
+                4: "今日は良いことがありそう！",
+                3: "穏やかな一日になりそう。",
+                2: "少し慎重に過ごそう。",
+                1: "今日はゆっくり休もう。"
+            }
+
+            result_message = messages[result]
+
+        except ValueError:
+            result = 1
+            result_message = "入力不備で占えませんでした"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday,
+        result=result,
+        result_message=result_message
+    )
+
 if __name__ == '__main__':
     # portは適宜書き換えてください
-    app.run(host="0.0.0.0", port=8888, debug=True)
+    app.run(host="0.0.0.0", port=9988, debug=True)
