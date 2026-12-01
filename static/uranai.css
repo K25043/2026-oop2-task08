@@ -1,0 +1,50 @@
+body {
+    font-family: sans-serif;
+    background-color: #f5f0ff;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+main {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #7353a6;
+}
+
+p {
+    color: #444;
+    line-height: 1.8;
+}
+
+input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 25px;
+    background-color: #9673c8;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #7955ad;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #7353a6;
+}
