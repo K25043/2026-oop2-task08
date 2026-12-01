@@ -47,27 +47,41 @@ def janken_play():
     else:
         cpu = random.choice(["rock", "scissor", "paper"])
 
-    # じゃんけん処理
+        # じゃんけん処理
+    is_win = False
+
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
+
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
+
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
             result_message = "後出しはダメです。"
+
+    return render_template('janken_play.html',
+                           result_message=result_message,
+                           name=name,
+                           hand=hand,
+                           cpu=cpu,
+                           is_win=is_win)
 
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
@@ -78,4 +92,4 @@ def janken_play():
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
-    app.run(host="0.0.0.0", port=8880, debug=True)
+    app.run(host="0.0.0.0", port=8888, debug=True)
